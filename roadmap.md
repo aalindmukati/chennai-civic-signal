@@ -1,0 +1,3 @@
+- [ ] Build the CivicGreen visual system, shared simulated data, and responsive site shell.
+- [ ] Implement home, explore, report, issue detail, dashboard, and admin pages with consistent browser-local state.
+- [ ] Add core rule tests, verify the report journey and admin status change, review mobile layout, and inspect current preview logs.

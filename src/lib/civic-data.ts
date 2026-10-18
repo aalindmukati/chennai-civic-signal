@@ -1,0 +1,165 @@
+export const categories = [
+  "Water & Leakage",
+  "Waste & Garbage",
+  "Drainage",
+  "Roads & Footpaths",
+  "Streetlights",
+  "Trees & Green Spaces",
+  "Public Hygiene",
+  "Other Hazards",
+] as const;
+
+export type Category = (typeof categories)[number];
+export const severities = ["Low", "Medium", "High", "Critical"] as const;
+export type Severity = (typeof severities)[number];
+export const statuses = ["Reported", "Under Review", "Assigned", "In Progress", "Resolved", "Reopened"] as const;
+export type IssueStatus = (typeof statuses)[number];
+
+export interface IssueActivity {
+  id: string;
+  type: "status" | "community";
+  previousStatus?: IssueStatus;
+  newStatus?: IssueStatus;
+  description: string;
+  createdAt: string;
+}
+
+export interface Issue {
+  id: string;
+  title: string;
+  description: string;
+  category: Category;
+  severity: Severity;
+  status: IssueStatus;
+  locality: string;
+  landmark: string;
+  latitude: number;
+  longitude: number;
+  mapX: number;
+  mapY: number;
+  imageUrl?: string;
+  reporterId: string;
+  departmentSuggestion: string;
+  confirmationCount: number;
+  createdAt: string;
+  updatedAt: string;
+  resolvedAt?: string;
+  activities: IssueActivity[];
+}
+
+const activity = (id: string, type: IssueActivity["type"], description: string, createdAt: string, previousStatus?: IssueStatus, newStatus?: IssueStatus): IssueActivity => ({
+  id,
+  type,
+  description,
+  createdAt,
+  ...(previousStatus ? { previousStatus } : {}),
+  ...(newStatus ? { newStatus } : {}),
+});
+
+const sample = (
+  id: string, title: string, description: string, category: Category, severity: Severity, status: IssueStatus,
+  locality: string, landmark: string, mapX: number, mapY: number, daysAgo: number,
+  confirmationCount: number, departmentSuggestion: string, reporterId = "community",
+  activities: IssueActivity[] = [],
+): Issue => {
+  const createdAt = new Date(Date.UTC(2026, 9, 18 - daysAgo, 8 + (Number(id.slice(-1)) % 8), 15)).toISOString();
+  return {
+    id, title, description, category, severity, status, locality, landmark, mapX, mapY,
+    latitude: 13.0827 + (50 - mapY) * 0.0011,
+    longitude: 80.2707 + (mapX - 50) * 0.0011,
+    reporterId, departmentSuggestion, confirmationCount, createdAt,
+    updatedAt: activities.at(-1)?.createdAt ?? createdAt,
+    ...(status === "Resolved" ? { resolvedAt: activities.at(-1)?.createdAt ?? createdAt } : {}),
+    activities,
+  };
+};
+
+export const seedIssues: Issue[] = [
+  sample("CG-1042", "Water leaking onto the roadside", "A steady leak is flowing from a roadside pipe and collecting beside the footpath.", "Water & Leakage", "Medium", "Under Review", "Adyar", "Near Adyar signal", 34, 36, 1, 12, "Water Supply Department", "demo-user", [activity("a-1042", "status", "Report received for review", "2026-10-18T09:00:00.000Z", "Reported", "Under Review")]),
+  sample("CG-1041", "Drain blocked after heavy rain", "Leaves and litter are stopping water from draining at the street corner.", "Drainage", "High", "In Progress", "Besant Nagar", "Elliot's Beach approach", 72, 25, 2, 18, "Drainage & Sanitation Department", "community", [activity("a-1041-1", "status", "Report checked", "2026-10-16T12:00:00.000Z", "Reported", "Under Review"), activity("a-1041-2", "status", "Maintenance work recorded", "2026-10-17T10:00:00.000Z", "Under Review", "In Progress")]),
+  sample("CG-1040", "Garbage gathering beside public bin", "Waste has built up around a full public bin along the walking route.", "Waste & Garbage", "Medium", "Reported", "Mylapore", "Near Kapaleeshwarar temple", 42, 57, 3, 9, "Waste Management Department"),
+  sample("CG-1039", "Streetlight out at crossing", "The light at this crossing has not turned on after dusk.", "Streetlights", "High", "Assigned", "T. Nagar", "Usman Road crossing", 55, 67, 4, 7, "Street Lighting Department", "community", [activity("a-1039", "status", "Suggested route noted for this report", "2026-10-15T14:30:00.000Z", "Reported", "Assigned")]),
+  sample("CG-1038", "Pothole forming near bus stop", "A pothole is widening near the edge of the lane where buses pull in.", "Roads & Footpaths", "High", "In Progress", "Anna Nagar", "Shanti Colony bus stop", 20, 22, 5, 14, "Roads & Public Works Department", "demo-user", [activity("a-1038-1", "status", "Report checked", "2026-10-14T12:00:00.000Z", "Reported", "Under Review"), activity("a-1038-2", "status", "Work in progress noted", "2026-10-16T11:00:00.000Z", "Under Review", "In Progress")]),
+  sample("CG-1037", "Fallen branch blocking footpath", "A fallen branch is partially blocking the footpath after strong winds.", "Trees & Green Spaces", "Medium", "Resolved", "Velachery", "Gandhi Road park entrance", 78, 70, 8, 6, "Parks & Horticulture Department", "community", [activity("a-1037-1", "status", "Report reviewed", "2026-10-11T13:00:00.000Z", "Reported", "Under Review"), activity("a-1037-2", "status", "Issue marked resolved in demo records", "2026-10-14T15:00:00.000Z", "In Progress", "Resolved")]),
+  sample("CG-1036", "Stagnant water near playground", "Water remains pooled by the playground gate several days after rain.", "Drainage", "Medium", "Under Review", "Nungambakkam", "Playground on College Road", 45, 39, 6, 11, "Drainage & Sanitation Department", "community", [activity("a-1036", "status", "Report received for review", "2026-10-13T10:00:00.000Z", "Reported", "Under Review")]),
+  sample("CG-1035", "Open manhole beside the footpath", "A cover is missing beside a busy walking route. Please use care nearby.", "Other Hazards", "Critical", "Under Review", "Royapettah", "Near the hospital entrance", 37, 48, 1, 21, "Roads & Public Works Department", "demo-user", [activity("a-1035", "status", "Safety report flagged for review", "2026-10-18T08:00:00.000Z", "Reported", "Under Review")]),
+  sample("CG-1034", "Public tap continues to drip", "Water continues to drip from the tap after it has been turned off.", "Water & Leakage", "Low", "Resolved", "Adyar", "Market street public tap", 29, 43, 10, 5, "Water Supply Department", "community", [activity("a-1034-1", "status", "Report reviewed", "2026-10-10T11:00:00.000Z", "Reported", "Under Review"), activity("a-1034-2", "status", "Issue marked resolved in demo records", "2026-10-13T16:00:00.000Z", "In Progress", "Resolved")]),
+  sample("CG-1033", "Overflowing waste collection point", "Loose waste is spreading beyond the collection point onto the road.", "Waste & Garbage", "High", "Reported", "Perambur", "Perambur railway approach", 23, 76, 2, 15, "Waste Management Department"),
+  sample("CG-1032", "Footpath tiles are uneven", "Several lifted tiles create a trip hazard along the shaded footpath.", "Roads & Footpaths", "Medium", "Under Review", "Mylapore", "Luz Church Road", 50, 54, 7, 8, "Roads & Public Works Department", "community", [activity("a-1032", "status", "Report received for review", "2026-10-12T13:00:00.000Z", "Reported", "Under Review")]),
+  sample("CG-1031", "Drain opening covered with litter", "Plastic packaging and leaves are covering the storm drain inlet.", "Drainage", "Low", "Resolved", "T. Nagar", "Ranganathan Street side lane", 60, 61, 12, 4, "Drainage & Sanitation Department", "community", [activity("a-1031", "status", "Issue marked resolved in demo records", "2026-10-12T10:00:00.000Z", "In Progress", "Resolved")]),
+  sample("CG-1030", "Streetlight flickering near park", "The lamp switches on and off along the park walking path.", "Streetlights", "Medium", "Reported", "Anna Nagar", "Tower Park west gate", 17, 28, 3, 3, "Street Lighting Department"),
+  sample("CG-1029", "Waste left beside bus shelter", "Discarded packaging and bags have accumulated beside the shelter.", "Waste & Garbage", "Low", "Under Review", "Velachery", "Vijayanagar bus shelter", 75, 77, 6, 10, "Waste Management Department", "community", [activity("a-1029", "status", "Report received for review", "2026-10-13T12:00:00.000Z", "Reported", "Under Review")]),
+  sample("CG-1028", "Water pooling beside the curb", "A small leak appears to be creating a pool along the curb.", "Water & Leakage", "Medium", "Reported", "Adyar", "Near Adyar signal", 31, 39, 5, 2, "Water Supply Department"),
+  sample("CG-1027", "Uncollected litter at park edge", "Litter has gathered along the edge of the public green space.", "Public Hygiene", "Low", "Reported", "Nungambakkam", "Valluvar Kottam garden edge", 48, 30, 9, 3, "Public Health & Sanitation Department"),
+  sample("CG-1026", "Tree guard damaged on sidewalk", "A damaged tree guard leaves the planting area exposed on the sidewalk.", "Trees & Green Spaces", "Low", "Resolved", "Besant Nagar", "2nd Avenue planting strip", 68, 30, 11, 4, "Parks & Horticulture Department", "community", [activity("a-1026", "status", "Issue marked resolved in demo records", "2026-10-15T10:00:00.000Z", "In Progress", "Resolved")]),
+];
+
+const storageKey = "civicgreen.demo.issues.v1";
+const feedbackKey = "civicgreen.demo.feedback.v1";
+export type FeedbackKind = "confirm" | "still-happening" | "resolution-suggestion";
+export type FeedbackStore = Record<string, FeedbackKind[]>;
+
+export function readIssues(): Issue[] {
+  try {
+    const saved = window.localStorage.getItem(storageKey);
+    if (!saved) return seedIssues;
+    const parsed: unknown = JSON.parse(saved);
+    return Array.isArray(parsed) ? parsed as Issue[] : seedIssues;
+  } catch {
+    return seedIssues;
+  }
+}
+
+export function writeIssues(issues: Issue[]): boolean {
+  try {
+    window.localStorage.setItem(storageKey, JSON.stringify(issues));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function readFeedback(): FeedbackStore {
+  try {
+    const saved = window.localStorage.getItem(feedbackKey);
+    return saved ? JSON.parse(saved) as FeedbackStore : {};
+  } catch {
+    return {};
+  }
+}
+
+export function writeFeedback(feedback: FeedbackStore): boolean {
+  try {
+    window.localStorage.setItem(feedbackKey, JSON.stringify(feedback));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function countByCategory(issues: Issue[], category: Category): number {
+  return issues.filter((issue) => issue.category === category).length;
+}
+
+export function isDuplicate(issues: Issue[], category: Category, locality: string, title: string): Issue | undefined {
+  const normalizedLocation = locality.trim().toLocaleLowerCase();
+  const normalizedTitle = title.trim().toLocaleLowerCase();
+  return issues.find((issue) => {
+    if (issue.category !== category || issue.locality.toLocaleLowerCase() !== normalizedLocation) return false;
+    if (Date.now() - new Date(issue.createdAt).getTime() > 30 * 24 * 60 * 60 * 1000) return false;
+    return !normalizedTitle || issue.title.toLocaleLowerCase().includes(normalizedTitle) || normalizedTitle.includes(issue.title.toLocaleLowerCase()) || issue.description.toLocaleLowerCase().includes(normalizedTitle);
+  });
+}
+
+export function priorityScore(issue: Issue): number {
+  const severity = { Low: 1, Medium: 2, High: 3, Critical: 4 }[issue.severity];
+  const safetyBoost = /manhole|hazard|fallen|exposed/i.test(issue.title + " " + issue.description) ? 2 : 0;
+  const unresolvedBoost = issue.status === "Resolved" ? 0 : Math.min(Math.floor(issue.confirmationCount / 5), 3);
+  return severity * 10 + safetyBoost + unresolvedBoost;
+}
+
+export function statusSlug(status: IssueStatus): string {
+  return status.toLocaleLowerCase().replaceAll(" ", "-");
+}
+
+export const demoLocalities = ["Adyar", "Anna Nagar", "Besant Nagar", "Mylapore", "Nungambakkam", "Perambur", "Royapettah", "T. Nagar", "Velachery"];
