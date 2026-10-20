@@ -8,10 +8,10 @@ import { CategoryIcon, DemoNotice, EmptyState, IssueLink, PageHeading, SiteFrame
 import { categories, demoLocalities, statuses, type Category, type IssueStatus } from "@/lib/civic-data";
 import { useCivicIssues } from "@/lib/civic-store";
 
-type ExploreSearch = { category: string };
+type ExploreSearch = { category?: string };
 
 export const Route = createFileRoute("/explore")({
-  validateSearch: (search: Record<string, unknown>): ExploreSearch => ({ category: typeof search.category === "string" ? search.category : "" }),
+  validateSearch: (search: Record<string, unknown>): ExploreSearch => typeof search["category"] === "string" ? { category: search["category"] as string } : {},
   head: () => ({ meta: [
     { title: "Explore civic issues near Chennai | CivicGreen" },
     { name: "description", content: "Search and explore simulated civic issue reports across Chennai neighborhoods." },
@@ -26,7 +26,7 @@ function ExplorePage() {
   const { category: routeCategory } = Route.useSearch();
   const { issues } = useCivicIssues();
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState(routeCategory);
+  const [category, setCategory] = useState(routeCategory ?? "");
   const [status, setStatus] = useState("");
   const [locality, setLocality] = useState("");
   const [sort, setSort] = useState("recent");

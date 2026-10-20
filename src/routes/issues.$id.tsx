@@ -1,18 +1,13 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Clock3, MapPin, MessageSquareWarning, ShieldAlert } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { CategoryIcon, DemoNotice, PageHeading, SeverityLabel, SiteFrame, StatusPill } from "@/components/civic";
-import { readFeedback, readIssues, statusSlug, writeFeedback, type FeedbackKind, type Issue } from "@/lib/civic-data";
+import { readFeedback, statusSlug, writeFeedback, type FeedbackKind, type Issue } from "@/lib/civic-data";
 import { useCivicIssues } from "@/lib/civic-store";
 
 export const Route = createFileRoute("/issues/$id")({
-  loader: ({ params }) => {
-    const issue = readIssues().find((item) => item.id === params.id);
-    if (!issue) throw notFound();
-    return { id: params.id };
-  },
   head: () => ({ meta: [
     { title: "Civic issue details | CivicGreen" },
     { name: "description", content: "Review the report details, simulated activity, and community feedback for a CivicGreen issue." },
@@ -20,13 +15,12 @@ export const Route = createFileRoute("/issues/$id")({
     { property: "og:description", content: "See report status and activity in the CivicGreen simulated demo." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }),
-  notFoundComponent: () => <SiteFrame compact><div className="page-gutter py-20"><PageHeading title="Report not found" description="That reference ID is not in the reports saved in this browser." /><Button asChild className="mt-6"><Link to="/explore">Browse sample reports</Link></Button></div></SiteFrame>,
   component: IssuePage,
 });
 
 function IssuePage() {
   const { id } = Route.useParams();
-  const { issues, saveIssues } = useCivicIssues();
+  const { issues, ready, saveIssues } = useCivicIssues();
   const [feedback, setFeedback] = useState(() => typeof window === "undefined" ? {} : readFeedback());
   const [message, setMessage] = useState("");
   const [flagOpen, setFlagOpen] = useState(false);
@@ -48,11 +42,11 @@ function IssuePage() {
 
   const reportIncorrect = () => {
     if (!flagText.trim()) return;
-    addFeedback("still-happening", `Information concern noted: ${flagText.trim()}`);
+    addFeedback("incorrect-information", `Information concern noted: ${flagText.trim()}`);
     setFlagText(""); setFlagOpen(false);
   };
 
-  if (!issue) return <SiteFrame compact><div className="page-gutter py-20"><PageHeading title="Loading this report…" /></div></SiteFrame>;
+  if (!issue) return <SiteFrame compact><div className="page-gutter py-20"><PageHeading title={ready ? "Report not found" : "Loading this report…"} description={ready ? "That reference ID is not in the reports saved in this browser." : undefined} />{ready && <Button asChild className="mt-6"><Link to="/explore">Browse sample reports</Link></Button>}</div></SiteFrame>;
 
   const stages = ["Reported", "Under Review", "Assigned", "In Progress", "Resolved"];
   const recordedStatuses = issue.activities.filter((item) => item.type === "status" && item.newStatus).map((item) => item.newStatus);

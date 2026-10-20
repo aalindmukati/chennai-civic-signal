@@ -28,8 +28,8 @@ export function SiteHeader() {
         <CivicMark />
         <nav aria-label="Main navigation" className="hidden items-center gap-8 md:flex">
           <Link className={navClass("/explore")} to="/explore">Explore issues</Link>
-          <Link className="text-sm text-muted-foreground transition-colors hover:text-civic-forest" to="/#how-it-works">How it works</Link>
-          <Link className="text-sm text-muted-foreground transition-colors hover:text-civic-forest" to="/#community-impact">Community impact</Link>
+          <a className="text-sm text-muted-foreground transition-colors hover:text-civic-forest" href="/#how-it-works">How it works</a>
+          <a className="text-sm text-muted-foreground transition-colors hover:text-civic-forest" href="/#community-impact">Community impact</a>
         </nav>
         <div className="hidden items-center gap-3 md:flex">
           <Button variant="ghost" size="sm" asChild><Link to="/dashboard">My activity</Link></Button>
@@ -42,8 +42,8 @@ export function SiteHeader() {
       {menuOpen && (
         <nav aria-label="Mobile navigation" className="page-gutter grid gap-1 border-t border-border py-3 md:hidden">
           <Link onClick={() => setMenuOpen(false)} className="rounded-sm px-3 py-3 text-sm hover:bg-muted" to="/explore">Explore issues</Link>
-          <Link onClick={() => setMenuOpen(false)} className="rounded-sm px-3 py-3 text-sm hover:bg-muted" to="/#how-it-works">How it works</Link>
-          <Link onClick={() => setMenuOpen(false)} className="rounded-sm px-3 py-3 text-sm hover:bg-muted" to="/#community-impact">Community impact</Link>
+          <a onClick={() => setMenuOpen(false)} className="rounded-sm px-3 py-3 text-sm hover:bg-muted" href="/#how-it-works">How it works</a>
+          <a onClick={() => setMenuOpen(false)} className="rounded-sm px-3 py-3 text-sm hover:bg-muted" href="/#community-impact">Community impact</a>
           <Link onClick={() => setMenuOpen(false)} className="rounded-sm px-3 py-3 text-sm hover:bg-muted" to="/dashboard">My activity</Link>
           <Button asChild className="mt-2"><Link onClick={() => setMenuOpen(false)} to="/report">Report an issue <ArrowRight /></Link></Button>
         </nav>
@@ -107,8 +107,9 @@ export function DemoNotice({ children = "SIMULATED CHENNAI DATA · NOT LIVE MUNI
   return <div className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.08em] text-muted-foreground"><span className="size-1.5 rounded-full bg-civic-moss" />{children}</div>;
 }
 
-export function PageHeading({ eyebrow, title, description }: { eyebrow?: string; title: string; description?: string }) {
-  return <div className="space-y-3">{eyebrow && <p className="text-xs font-semibold uppercase tracking-[0.08em] text-civic-forest">{eyebrow}</p>}<h1 className="font-display text-3xl font-semibold leading-tight sm:text-4xl">{title}</h1>{description && <p className="max-w-2xl text-base leading-7 text-muted-foreground">{description}</p>}</div>;
+export function PageHeading({ eyebrow, title, description, as = "h1" }: { eyebrow?: string; title: string; description?: string; as?: "h1" | "h2" }) {
+  const Heading = as;
+  return <div className="space-y-3">{eyebrow && <p className="text-xs font-semibold uppercase tracking-[0.08em] text-civic-forest">{eyebrow}</p>}<Heading className="font-display text-3xl font-semibold leading-tight sm:text-4xl">{title}</Heading>{description && <p className="max-w-2xl text-base leading-7 text-muted-foreground">{description}</p>}</div>;
 }
 
 export function EmptyState({ title, description, action }: { title: string; description: string; action?: ReactNode }) {
