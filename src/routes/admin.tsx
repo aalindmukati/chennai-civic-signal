@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { ArrowUpDown, ShieldAlert } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { DemoNotice, PageHeading, SeverityLabel, SiteFrame, StatusPill } from "@/components/civic";
 import { categories, priorityScore, severities, statuses, type IssueStatus } from "@/lib/civic-data";
 import { useCivicIssues } from "@/lib/civic-store";
@@ -65,7 +66,7 @@ function AdminPage() {
         <select aria-label="Category" className={sel} value={category} onChange={(e) => setCategory(e.target.value)}><option value="">All categories</option>{categories.map((c) => <option key={c}>{c}</option>)}</select>
         <select aria-label="Severity" className={sel} value={severity} onChange={(e) => setSeverity(e.target.value)}><option value="">All severities</option>{severities.map((c) => <option key={c}>{c}</option>)}</select>
         <select aria-label="Status" className={sel} value={status} onChange={(e) => setStatus(e.target.value)}><option value="">All statuses</option>{statuses.map((c) => <option key={c}>{c}</option>)}</select>
-        <button type="button" className={`${sel} inline-flex items-center gap-1`} onClick={() => setSort(sort === "date" ? "severity" : "date")}><ArrowUpDown className="size-3" />Sort: {sort === "date" ? "Newest" : "Priority"}</button>
+        <Button type="button" variant="outline" size="sm" className="h-9" onClick={() => setSort(sort === "date" ? "severity" : "date")}><ArrowUpDown className="size-3" />Sort: {sort === "date" ? "Newest" : "Priority"}</Button>
       </div>
       <p aria-live="polite" className="min-h-6 py-2 text-xs text-civic-forest">{message}</p>
       <div className="overflow-x-auto"><table className="w-full min-w-[820px] text-left text-sm"><thead className="text-xs uppercase tracking-wide text-muted-foreground"><tr className="border-b border-border">{["ID", "Issue", "Category", "Locality", "Severity", "Reported", "Status", "Update"].map((h) => <th key={h} className="py-2 pr-3 font-semibold">{h}</th>)}</tr></thead>

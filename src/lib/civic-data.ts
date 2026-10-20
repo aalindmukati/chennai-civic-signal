@@ -96,7 +96,7 @@ export const seedIssues: Issue[] = [
 
 const storageKey = "civicgreen.demo.issues.v1";
 const feedbackKey = "civicgreen.demo.feedback.v1";
-export type FeedbackKind = "confirm" | "still-happening" | "resolution-suggestion";
+export type FeedbackKind = "confirm" | "still-happening" | "resolution-suggestion" | "incorrect-information";
 export type FeedbackStore = Record<string, FeedbackKind[]>;
 
 export function readIssues(): Issue[] {

@@ -107,8 +107,9 @@ export function DemoNotice({ children = "SIMULATED CHENNAI DATA · NOT LIVE MUNI
   return <div className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.08em] text-muted-foreground"><span className="size-1.5 rounded-full bg-civic-moss" />{children}</div>;
 }
 
-export function PageHeading({ eyebrow, title, description }: { eyebrow?: string; title: string; description?: string }) {
-  return <div className="space-y-3">{eyebrow && <p className="text-xs font-semibold uppercase tracking-[0.08em] text-civic-forest">{eyebrow}</p>}<h1 className="font-display text-3xl font-semibold leading-tight sm:text-4xl">{title}</h1>{description && <p className="max-w-2xl text-base leading-7 text-muted-foreground">{description}</p>}</div>;
+export function PageHeading({ eyebrow, title, description, as = "h1" }: { eyebrow?: string; title: string; description?: string; as?: "h1" | "h2" }) {
+  const Heading = as;
+  return <div className="space-y-3">{eyebrow && <p className="text-xs font-semibold uppercase tracking-[0.08em] text-civic-forest">{eyebrow}</p>}<Heading className="font-display text-3xl font-semibold leading-tight sm:text-4xl">{title}</Heading>{description && <p className="max-w-2xl text-base leading-7 text-muted-foreground">{description}</p>}</div>;
 }
 
 export function EmptyState({ title, description, action }: { title: string; description: string; action?: ReactNode }) {
