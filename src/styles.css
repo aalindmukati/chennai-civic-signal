@@ -183,3 +183,24 @@
 @media (max-width: 640px) {
   .page-gutter { width: min(100% - 2rem, 82rem); }
 }
+
+.status-pill { display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid var(--civic-concrete); padding: 0.15rem 0.5rem; font-size: 11px; font-weight: 600; color: var(--civic-ink); background: var(--card); }
+.status-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--civic-amber); }
+.status-in-progress .status-dot, .status-assigned .status-dot { background: var(--civic-forest); }
+.status-resolved .status-dot { background: var(--civic-moss); }
+.status-reopened .status-dot { background: var(--civic-alert); }
+.severity-label { font-size: 11px; font-weight: 600; color: var(--muted-foreground); }
+.severity-high { color: var(--civic-amber); }
+.severity-critical { color: var(--civic-alert); }
+.issue-thumb { display: grid; place-items: center; height: 64px; background: var(--secondary); color: var(--civic-forest); border: 1px solid var(--civic-concrete); }
+.issue-cover, .issue-map-mini { position: relative; background: var(--secondary); background-image: linear-gradient(var(--civic-concrete) 1px, transparent 1px), linear-gradient(90deg, var(--civic-concrete) 1px, transparent 1px); background-size: 28px 28px; }
+.map-grid { background-image: linear-gradient(color-mix(in oklab, var(--civic-concrete) 70%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklab, var(--civic-concrete) 70%, transparent) 1px, transparent 1px); background-size: 48px 48px; }
+.map-label, .map-locality-label { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; color: var(--muted-foreground); }
+.map-locality-label { position: absolute; top: 0.75rem; left: 0.75rem; }
+.map-marker { position: absolute; transform: translate(-50%, -100%); color: var(--civic-amber); transition: transform 160ms ease; }
+.map-marker.marker-progress { color: var(--civic-forest); }
+.map-marker.marker-resolved { color: var(--civic-moss); }
+.map-marker.is-selected, .map-marker:hover { transform: translate(-50%, -100%) scale(1.35); z-index: 5; }
+.map-marker:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.map-marker-inner { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; background: var(--card); border: 1px solid var(--civic-concrete); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
