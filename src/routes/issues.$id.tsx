@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Clock3, MapPin, MessageSquareWarning, ShieldAlert } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -21,11 +21,13 @@ export const Route = createFileRoute("/issues/$id")({
 function IssuePage() {
   const { id } = Route.useParams();
   const { issues, ready, saveIssues } = useCivicIssues();
-  const [feedback, setFeedback] = useState(() => typeof window === "undefined" ? {} : readFeedback());
+  const [feedback, setFeedback] = useState<ReturnType<typeof readFeedback>>({});
   const [message, setMessage] = useState("");
   const [flagOpen, setFlagOpen] = useState(false);
   const [flagText, setFlagText] = useState("");
   const issue = issues.find((item) => item.id === id);
+
+  useEffect(() => { setFeedback(readFeedback()); }, []);
 
   const addFeedback = (kind: FeedbackKind, success: string) => {
     const current = readFeedback();

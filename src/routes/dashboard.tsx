@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, FilePlus2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -21,7 +21,8 @@ export const Route = createFileRoute("/dashboard")({
 function DashboardPage() {
   const { issues } = useCivicIssues();
   const [status, setStatus] = useState("");
-  const [feedback] = useState(() => typeof window === "undefined" ? {} : readFeedback());
+  const [feedback, setFeedback] = useState(() => ({} as ReturnType<typeof readFeedback>));
+  useEffect(() => { setFeedback(readFeedback()); }, []);
   const myIssues = issues.filter((issue) => issue.reporterId === "demo-user");
   const active = myIssues.filter((issue) => issue.status !== "Resolved").length;
   const resolved = myIssues.filter((issue) => issue.status === "Resolved").length;
