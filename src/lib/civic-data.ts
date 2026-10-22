@@ -228,13 +228,13 @@ export function isDuplicate(issues: Issue[], category: Category, locality: strin
   const normalizedTitle = title.trim().toLocaleLowerCase();
   return issues.find((issue) => {
     if (issue.category !== category || issue.locality.toLocaleLowerCase() !== normalizedLocation) return false;
-    if (Date.now() - new Date(issue.createdAt).getTime() > 30 * 24 * 60 * 60 * 1000) return false;
+    if (now - new Date(issue.createdAt).getTime() > 30 * 24 * 60 * 60 * 1000) return false;
     return !normalizedTitle || issue.title.toLocaleLowerCase().includes(normalizedTitle) || normalizedTitle.includes(issue.title.toLocaleLowerCase()) || issue.description.toLocaleLowerCase().includes(normalizedTitle);
   });
 }
 
 export function priorityScore(issue: Issue): number {
-  const severity = { Low: 1, Medium: 2, High: 3, Critical: 4 }[issue.severity];
+  const severity = { Low: 1, Medium: 2, High: 3, Critical: 4 }[issue.severity] ?? 0;
   const safetyBoost = /manhole|hazard|fallen|exposed/i.test(issue.title + " " + issue.description) ? 2 : 0;
   const unresolvedBoost = issue.status === "Resolved" ? 0 : Math.min(Math.floor(issue.confirmationCount / 5), 3);
   return severity * 10 + safetyBoost + unresolvedBoost;
@@ -245,3 +245,19 @@ export function statusSlug(status: IssueStatus): string {
 }
 
 export const demoLocalities = ["Adyar", "Anna Nagar", "Besant Nagar", "Mylapore", "Nungambakkam", "Perambur", "Royapettah", "T. Nagar", "Velachery"];
+
+export const localityCoordinates: Record<string, { mapX: number; mapY: number }> = {
+  "Adyar": { mapX: 32, mapY: 40 },
+  "Anna Nagar": { mapX: 18, mapY: 26 },
+  "Besant Nagar": { mapX: 70, mapY: 26 },
+  "Mylapore": { mapX: 46, mapY: 55 },
+  "Nungambakkam": { mapX: 46, mapY: 34 },
+  "Perambur": { mapX: 23, mapY: 76 },
+  "Royapettah": { mapX: 37, mapY: 48 },
+  "T. Nagar": { mapX: 57, mapY: 64 },
+  "Velachery": { mapX: 76, mapY: 72 },
+};
+
+export function coordinatesForLocality(locality: string): { mapX: number; mapY: number } {
+  return localityCoordinates[locality.trim()] ?? { mapX: 50, mapY: 50 };
+}
