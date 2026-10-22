@@ -97,16 +97,59 @@ export const seedIssues: Issue[] = [
 const storageKey = "civicgreen.demo.issues.v1";
 const feedbackKey = "civicgreen.demo.feedback.v1";
 export type FeedbackKind = "confirm" | "still-happening" | "resolution-suggestion" | "incorrect-information";
+export const feedbackKinds: readonly FeedbackKind[] = ["confirm", "still-happening", "resolution-suggestion", "incorrect-information"];
 export type FeedbackStore = Record<string, FeedbackKind[]>;
+
+const cloneSeeds = (): Issue[] => seedIssues.map((issue) => ({ ...issue, activities: issue.activities.map((item) => ({ ...item })) }));
+
+export function normalizeIssue(value: unknown): Issue | undefined {
+  if (typeof value !== "object" || value === null) return undefined;
+  const raw = value as Partial<Issue>;
+  if (typeof raw.id !== "string" || !raw.id || typeof raw.title !== "string") return undefined;
+  if (typeof raw.category !== "string" || !categories.includes(raw.category as Category)) return undefined;
+  if (typeof raw.status !== "string" || !statuses.includes(raw.status as IssueStatus)) return undefined;
+  const activities = (Array.isArray(raw.activities) ? raw.activities : []).filter(
+    (item): item is IssueActivity =>
+      typeof item === "object" && item !== null && typeof (item as IssueActivity).id === "string" &&
+      typeof (item as IssueActivity).description === "string" && typeof (item as IssueActivity).createdAt === "string",
+  );
+  const createdAt = typeof raw.createdAt === "string" ? raw.createdAt : new Date().toISOString();
+  const status = raw.status as IssueStatus;
+  const updatedAt = typeof raw.updatedAt === "string" ? raw.updatedAt : activities.at(-1)?.createdAt ?? createdAt;
+  const parsed = raw as Issue;
+  return {
+    ...parsed,
+    description: typeof raw.description === "string" ? raw.description : "",
+    category: raw.category as Category,
+    severity: typeof raw.severity === "string" && severities.includes(raw.severity as Severity) ? raw.severity as Severity : "Low",
+    status,
+    locality: typeof raw.locality === "string" ? raw.locality : "",
+    landmark: typeof raw.landmark === "string" ? raw.landmark : "",
+    latitude: typeof raw.latitude === "number" ? raw.latitude : 13.0827,
+    longitude: typeof raw.longitude === "number" ? raw.longitude : 80.2707,
+    mapX: typeof raw.mapX === "number" ? raw.mapX : 50,
+    mapY: typeof raw.mapY === "number" ? raw.mapY : 50,
+    imageUrl: typeof raw.imageUrl === "string" ? raw.imageUrl : undefined,
+    reporterId: typeof raw.reporterId === "string" ? raw.reporterId : "community",
+    departmentSuggestion: typeof raw.departmentSuggestion === "string" ? raw.departmentSuggestion : "",
+    confirmationCount: typeof raw.confirmationCount === "number" ? raw.confirmationCount : 0,
+    createdAt,
+    updatedAt,
+    resolvedAt: status === "Resolved" ? (typeof raw.resolvedAt === "string" ? raw.resolvedAt : updatedAt) : undefined,
+    activities,
+  };
+}
 
 export function readIssues(): Issue[] {
   try {
     const saved = window.localStorage.getItem(storageKey);
-    if (!saved) return seedIssues;
+    if (!saved) return cloneSeeds();
     const parsed: unknown = JSON.parse(saved);
-    return Array.isArray(parsed) ? parsed as Issue[] : seedIssues;
+    if (!Array.isArray(parsed)) return cloneSeeds();
+    const normalized = parsed.map(normalizeIssue).filter((issue): issue is Issue => issue !== undefined);
+    return normalized.length ? normalized : cloneSeeds();
   } catch {
-    return seedIssues;
+    return cloneSeeds();
   }
 }
 
@@ -119,10 +162,28 @@ export function writeIssues(issues: Issue[]): boolean {
   }
 }
 
+export function resetIssues(): Issue[] {
+  try {
+    window.localStorage.removeItem(storageKey);
+  } catch {
+    // Storage unavailable: the in-memory seed copy is still returned below.
+  }
+  return cloneSeeds();
+}
+
 export function readFeedback(): FeedbackStore {
   try {
     const saved = window.localStorage.getItem(feedbackKey);
-    return saved ? JSON.parse(saved) as FeedbackStore : {};
+    if (!saved) return {};
+    const parsed: unknown = JSON.parse(saved);
+    if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) return {};
+    const store: FeedbackStore = {};
+    for (const [id, kinds] of Object.entries(parsed as Record<string, unknown>)) {
+      if (!Array.isArray(kinds)) continue;
+      const valid = kinds.filter((kind): kind is FeedbackKind => typeof kind === "string" && feedbackKinds.includes(kind as FeedbackKind));
+      if (valid.length) store[id] = valid;
+    }
+    return store;
   } catch {
     return {};
   }
@@ -137,22 +198,43 @@ export function writeFeedback(feedback: FeedbackStore): boolean {
   }
 }
 
+export function applyStatusChange(issues: Issue[], id: string, next: IssueStatus, now = new Date().toISOString()): Issue[] {
+  return issues.map((issue) => {
+    if (issue.id !== id || issue.status === next) return issue;
+    const activity: IssueActivity = {
+      id: `${id}-${now}`, type: "status", previousStatus: issue.status, newStatus: next,
+      description: `Demo status changed to ${next}`, createdAt: now,
+    };
+    return { ...issue, status: next, updatedAt: now, resolvedAt: next === "Resolved" ? now : undefined, activities: [...issue.activities, activity] };
+  });
+}
+
+export function departmentForCategory(category: Category): string {
+  return category.includes("Water") ? "Water Supply Department"
+    : category.includes("Waste") ? "Waste Management Department"
+    : category.includes("Drain") ? "Drainage & Sanitation Department"
+    : category.includes("Road") || category.includes("Other") ? "Roads & Public Works Department"
+    : category.includes("Street") ? "Street Lighting Department"
+    : category.includes("Trees") ? "Parks & Horticulture Department"
+    : "Public Health & Sanitation Department";
+}
+
 export function countByCategory(issues: Issue[], category: Category): number {
   return issues.filter((issue) => issue.category === category).length;
 }
 
-export function isDuplicate(issues: Issue[], category: Category, locality: string, title: string): Issue | undefined {
+export function isDuplicate(issues: Issue[], category: Category, locality: string, title: string, now = Date.now()): Issue | undefined {
   const normalizedLocation = locality.trim().toLocaleLowerCase();
   const normalizedTitle = title.trim().toLocaleLowerCase();
   return issues.find((issue) => {
     if (issue.category !== category || issue.locality.toLocaleLowerCase() !== normalizedLocation) return false;
-    if (Date.now() - new Date(issue.createdAt).getTime() > 30 * 24 * 60 * 60 * 1000) return false;
+    if (now - new Date(issue.createdAt).getTime() > 30 * 24 * 60 * 60 * 1000) return false;
     return !normalizedTitle || issue.title.toLocaleLowerCase().includes(normalizedTitle) || normalizedTitle.includes(issue.title.toLocaleLowerCase()) || issue.description.toLocaleLowerCase().includes(normalizedTitle);
   });
 }
 
 export function priorityScore(issue: Issue): number {
-  const severity = { Low: 1, Medium: 2, High: 3, Critical: 4 }[issue.severity];
+  const severity = { Low: 1, Medium: 2, High: 3, Critical: 4 }[issue.severity] ?? 0;
   const safetyBoost = /manhole|hazard|fallen|exposed/i.test(issue.title + " " + issue.description) ? 2 : 0;
   const unresolvedBoost = issue.status === "Resolved" ? 0 : Math.min(Math.floor(issue.confirmationCount / 5), 3);
   return severity * 10 + safetyBoost + unresolvedBoost;
@@ -163,3 +245,19 @@ export function statusSlug(status: IssueStatus): string {
 }
 
 export const demoLocalities = ["Adyar", "Anna Nagar", "Besant Nagar", "Mylapore", "Nungambakkam", "Perambur", "Royapettah", "T. Nagar", "Velachery"];
+
+export const localityCoordinates: Record<string, { mapX: number; mapY: number }> = {
+  "Adyar": { mapX: 32, mapY: 40 },
+  "Anna Nagar": { mapX: 18, mapY: 26 },
+  "Besant Nagar": { mapX: 70, mapY: 26 },
+  "Mylapore": { mapX: 46, mapY: 55 },
+  "Nungambakkam": { mapX: 46, mapY: 34 },
+  "Perambur": { mapX: 23, mapY: 76 },
+  "Royapettah": { mapX: 37, mapY: 48 },
+  "T. Nagar": { mapX: 57, mapY: 64 },
+  "Velachery": { mapX: 76, mapY: 72 },
+};
+
+export function coordinatesForLocality(locality: string): { mapX: number; mapY: number } {
+  return localityCoordinates[locality.trim()] ?? { mapX: 50, mapY: 50 };
+}
