@@ -1,3 +1,5 @@
 - [x] Build the Surround 360 visual system, shared simulated data, and responsive site shell.
 - [x] Implement home, explore, report, issue detail, dashboard, and admin pages with consistent browser-local state.
+- [x] Rename the product from CivicGreen to Surround 360 (copy, metadata, wordmark; storage keys unchanged).
 - [ ] Add core rule tests, verify the report journey and admin status change, review mobile layout, and inspect current preview logs.
+- [ ] Finish the audit brief: priority-driven featured reports, explore map/list sync, dashboard "reports you confirmed", admin refinements + reset button, and new unit tests.
