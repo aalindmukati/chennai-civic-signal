@@ -116,9 +116,7 @@ export function normalizeIssue(value: unknown): Issue | undefined {
   const createdAt = typeof raw.createdAt === "string" ? raw.createdAt : new Date().toISOString();
   const status = raw.status as IssueStatus;
   const updatedAt = typeof raw.updatedAt === "string" ? raw.updatedAt : activities.at(-1)?.createdAt ?? createdAt;
-  const parsed = raw as Issue;
-  return {
-    ...parsed,
+  const createdAt = typeof raw.createdAt === "string" ? raw.createdAt : new Date().toISOString();
     description: typeof raw.description === "string" ? raw.description : "",
     category: raw.category as Category,
     severity: typeof raw.severity === "string" && severities.includes(raw.severity as Severity) ? raw.severity as Severity : "Low",
