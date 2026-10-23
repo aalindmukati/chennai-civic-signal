@@ -38,6 +38,7 @@ function ReportPage() {
   const [duplicate, setDuplicate] = useState<Issue>();
   const [created, setCreated] = useState<Issue>();
   const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState("");
   const submittedRef = useRef(false);
 
   const draft = useMemo(
@@ -103,13 +104,11 @@ function ReportPage() {
     };
     const saved = writeIssues([nextIssue, ...currentIssues]);
     setSaving(false);
-    if (!saved) { submittedRef.current = false; setFieldErrors({}); setErrorBanner("This browser could not save your report. Check available browser storage and try again."); return; }
+    if (!saved) { submittedRef.current = false; setFieldErrors({}); setSaveError("This browser could not save your report. Check available browser storage and try again."); return; }
     setDuplicate(undefined);
     setCreated(nextIssue);
   };
 
-  const errorBanner = fieldErrors && Object.keys(fieldErrors).length ? "" : "";
-  void errorBanner;
 
   return <SiteFrame compact>
     <div className="page-gutter max-w-4xl py-10 sm:py-14">

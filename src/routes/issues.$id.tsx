@@ -48,7 +48,7 @@ function IssuePage() {
     setFlagText(""); setFlagOpen(false);
   };
 
-  if (!issue) return <SiteFrame compact><div className="page-gutter py-20"><PageHeading title={ready ? "Report not found" : "Loading this report…"} description={ready ? "That reference ID is not in the reports saved in this browser." : undefined} />{ready && <Button asChild className="mt-6"><Link to="/explore">Browse sample reports</Link></Button>}</div></SiteFrame>;
+  if (!issue) return <SiteFrame compact><div className="page-gutter py-20"><PageHeading title={ready ? "Report not found" : "Loading this report…"} {...(ready ? { description: "That reference ID is not in the reports saved in this browser." } : {})} />{ready && <Button asChild className="mt-6"><Link to="/explore">Browse sample reports</Link></Button>}</div></SiteFrame>;
 
   const stages = ["Reported", "Under Review", "Assigned", "In Progress", "Resolved"];
   const recordedStatuses = issue.activities.filter((item) => item.type === "status" && item.newStatus).map((item) => item.newStatus);
