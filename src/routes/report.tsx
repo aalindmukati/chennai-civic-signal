@@ -14,10 +14,10 @@ import { describeStepErrors, imageValidationError, isCategory, isSeverity, locat
 
 export const Route = createFileRoute("/report")({
   head: () => ({ meta: [
-    { title: "Report a civic issue | CivicGreen" },
+    { title: "Report a civic issue | Surround 360" },
     { name: "description", content: "Share a simulated civic issue report in a few simple steps." },
-    { property: "og:title", content: "Report a civic issue | CivicGreen" },
-    { property: "og:description", content: "Share what you noticed and follow the report in the CivicGreen demo." },
+    { property: "og:title", content: "Report a civic issue | Surround 360" },
+    { property: "og:description", content: "Share what you noticed and follow the report in the Surround 360 demo." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }),
   component: ReportPage,
@@ -99,7 +99,7 @@ function ReportPage() {
       ...(imageUrl ? { imageUrl } : {}), reporterId: "demo-user",
       departmentSuggestion: departmentForCategory(category as Category),
       confirmationCount: 0, createdAt: now, updatedAt: now,
-      activities: [{ id: `${id}-reported`, type: "status", description: "Report received in the CivicGreen demo", createdAt: now, newStatus: "Reported" }],
+      activities: [{ id: `${id}-reported`, type: "status", description: "Report received in the Surround 360 demo", createdAt: now, newStatus: "Reported" }],
     };
     const saved = writeIssues([nextIssue, ...currentIssues]);
     setSaving(false);
@@ -180,7 +180,7 @@ function ReportPage() {
           </div>
           {imageUrl && <img alt="Selected report evidence" src={imageUrl} className="max-h-56 w-full object-cover sm:max-w-sm" />}
           {duplicate && <div className="border-l-2 border-civic-amber bg-secondary/60 p-4"><p className="text-sm font-semibold">A similar sample report exists.</p><IssueLink issue={duplicate} /><p className="text-xs text-muted-foreground">Continuing creates a separate report; reports are never merged.</p></div>}
-          <p className="border-l-2 border-civic-moss bg-secondary/50 p-4 text-sm leading-6 text-muted-foreground">This report is saved in this browser’s CivicGreen demo. It is not submitted to a government authority.</p>
+          <p className="border-l-2 border-civic-moss bg-secondary/50 p-4 text-sm leading-6 text-muted-foreground">This report is saved in this browser’s Surround 360 demo. It is not submitted to a government authority.</p>
           <div className="flex justify-between border-t border-border pt-5"><Button variant="outline" onClick={() => { setFieldErrors({}); setStep(1); }}><ArrowLeft /> Back to edit</Button><Button onClick={submit} disabled={saving}>{saving ? "Saving…" : "Submit report"} {!saving && <ArrowRight />}</Button></div>
         </div>}
       </> : <div className="py-14 sm:py-20">

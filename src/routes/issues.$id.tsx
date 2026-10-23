@@ -9,10 +9,10 @@ import { useCivicIssues } from "@/lib/civic-store";
 
 export const Route = createFileRoute("/issues/$id")({
   head: () => ({ meta: [
-    { title: "Civic issue details | CivicGreen" },
-    { name: "description", content: "Review the report details, simulated activity, and community feedback for a CivicGreen issue." },
-    { property: "og:title", content: "Civic issue details | CivicGreen" },
-    { property: "og:description", content: "See report status and activity in the CivicGreen simulated demo." },
+    { title: "Civic issue details | Surround 360" },
+    { name: "description", content: "Review the report details, simulated activity, and community feedback for a Surround 360 issue." },
+    { property: "og:title", content: "Civic issue details | Surround 360" },
+    { property: "og:description", content: "See report status and activity in the Surround 360 simulated demo." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }),
   component: IssuePage,

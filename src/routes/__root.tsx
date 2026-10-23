@@ -78,10 +78,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "CivicGreen — Civic issues, reported. Communities, connected." },
+      { title: "Surround 360 — Civic issues, reported. Communities, connected." },
       { name: "description", content: "A clearer way to report, explore, and follow civic issues in your community." },
-      { name: "author", content: "CivicGreen" },
-      { property: "og:title", content: "CivicGreen — Civic issues, reported. Communities, connected." },
+      { name: "author", content: "Surround 360" },
+      { property: "og:title", content: "Surround 360 — Civic issues, reported. Communities, connected." },
       { property: "og:description", content: "A clearer way to report, explore, and follow civic issues in your community." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

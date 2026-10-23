@@ -7,12 +7,12 @@ import { categories, statusSlug, type Issue, type IssueStatus } from "@/lib/civi
 
 export function CivicMark({ compact = false }: { compact?: boolean }) {
   return (
-    <Link to="/" aria-label="CivicGreen home" className="inline-flex items-center gap-2.5 text-civic-ink">
+    <Link to="/" aria-label="Surround 360 home" className="inline-flex items-center gap-2.5 text-civic-ink">
       <span className="relative flex size-8 items-center justify-center rounded-full bg-civic-forest text-primary-foreground">
         <MapPin className="size-[18px]" strokeWidth={1.8} />
         <Leaf className="absolute left-[11px] top-[8px] size-[8px]" strokeWidth={2} />
       </span>
-      {!compact && <span className="font-display text-[19px] font-bold tracking-normal">civicgreen</span>}
+      {!compact && <span className="font-display text-[19px] font-bold tracking-normal">surround 360</span>}
     </Link>
   );
 }
@@ -59,7 +59,7 @@ export function SiteFooter() {
       <div className="page-gutter grid gap-8 py-10 sm:grid-cols-[1fr_auto] sm:items-center">
         <div className="space-y-3">
           <CivicMark />
-          <p className="max-w-lg text-xs leading-5 text-muted-foreground">CivicGreen is an interactive demo. Sample reports are simulated, stored only in this browser, and are not sent to a government authority.</p>
+          <p className="max-w-lg text-xs leading-5 text-muted-foreground">Surround 360 is an interactive demo. Sample reports are simulated, stored only in this browser, and are not sent to a government authority.</p>
         </div>
         <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted-foreground">
           <Link className="hover:text-foreground" to="/explore">Explore</Link>
@@ -68,7 +68,7 @@ export function SiteFooter() {
           <Button variant="link" size="sm" onClick={() => setPrivacyOpen(true)} className="h-auto p-0 text-sm font-normal text-muted-foreground">Privacy</Button>
         </div>
       </div>
-      <div className="page-gutter border-t border-border py-4 text-xs text-muted-foreground">© 2026 CivicGreen · Chennai sample data</div>
+      <div className="page-gutter border-t border-border py-4 text-xs text-muted-foreground">© 2026 Surround 360 · Chennai sample data</div>
       {privacyOpen && <div className="fixed inset-0 z-50 grid place-items-center bg-foreground/30 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) setPrivacyOpen(false); }}>
         <section aria-labelledby="privacy-heading" aria-modal="true" className="w-full max-w-md border border-border bg-background p-6 shadow-xl" role="dialog">
           <div className="mb-4 flex items-start justify-between gap-4"><h2 id="privacy-heading" className="font-display text-xl font-semibold">Privacy in this demo</h2><Button aria-label="Close privacy information" variant="ghost" size="icon" onClick={() => setPrivacyOpen(false)}><X /></Button></div>

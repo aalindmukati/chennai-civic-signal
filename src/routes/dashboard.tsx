@@ -9,10 +9,10 @@ import { useCivicIssues } from "@/lib/civic-store";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({ meta: [
-    { title: "Your civic activity | CivicGreen" },
-    { name: "description", content: "Follow your reports and community contributions in the CivicGreen browser demo." },
-    { property: "og:title", content: "Your civic activity | CivicGreen" },
-    { property: "og:description", content: "Track report activity in the simulated CivicGreen demo." },
+    { title: "Your civic activity | Surround 360" },
+    { name: "description", content: "Follow your reports and community contributions in the Surround 360 browser demo." },
+    { property: "og:title", content: "Your civic activity | Surround 360" },
+    { property: "og:description", content: "Track report activity in the simulated Surround 360 demo." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }),
   component: DashboardPage,
@@ -30,7 +30,7 @@ function DashboardPage() {
   const visibleIssues = useMemo(() => status ? myIssues.filter((issue) => issue.status === status) : myIssues, [myIssues, status]);
 
   return <SiteFrame compact><div className="page-gutter max-w-5xl py-10 sm:py-14">
-    <div className="mb-9 flex flex-wrap items-end justify-between gap-5"><div><DemoNotice>DEMO SESSION · BROWSER-LOCAL</DemoNotice><div className="mt-5"><PageHeading eyebrow="Your civic activity" title="The reports you’re following." description="A local demo view of reports submitted by the sample CivicGreen user." /></div></div><Button asChild><Link to="/report"><FilePlus2 /> New report</Link></Button></div>
+    <div className="mb-9 flex flex-wrap items-end justify-between gap-5"><div><DemoNotice>DEMO SESSION · BROWSER-LOCAL</DemoNotice><div className="mt-5"><PageHeading eyebrow="Your civic activity" title="The reports you’re following." description="A local demo view of reports submitted by the sample Surround 360 user." /></div></div><Button asChild><Link to="/report"><FilePlus2 /> New report</Link></Button></div>
     <div className="grid grid-cols-2 border-y border-border sm:grid-cols-4">
       {[[myIssues.length, "Reports submitted"], [active, "Active reports"], [resolved, "Resolved reports"], [contributed, "Feedback shared"]].map(([value, label]) => <div key={label as string} className="border-r border-border px-3 py-5 last:border-r-0 sm:px-5"><p className="font-display text-2xl font-semibold tabular-nums">{value}</p><p className="mt-1 text-xs text-muted-foreground">{label}</p></div>)}
     </div>

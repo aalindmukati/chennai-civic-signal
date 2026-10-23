@@ -13,9 +13,9 @@ type ExploreSearch = { category?: string };
 export const Route = createFileRoute("/explore")({
   validateSearch: (search: Record<string, unknown>): ExploreSearch => typeof search["category"] === "string" ? { category: search["category"] as string } : {},
   head: () => ({ meta: [
-    { title: "Explore civic issues near Chennai | CivicGreen" },
+    { title: "Explore civic issues near Chennai | Surround 360" },
     { name: "description", content: "Search and explore simulated civic issue reports across Chennai neighborhoods." },
-    { property: "og:title", content: "Explore civic issues near Chennai | CivicGreen" },
+    { property: "og:title", content: "Explore civic issues near Chennai | Surround 360" },
     { property: "og:description", content: "See simulated community reports by category, locality, and status." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }),
