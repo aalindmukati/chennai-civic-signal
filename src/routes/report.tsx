@@ -118,6 +118,7 @@ function ReportPage() {
           {["Describe", "Location", "Review"].map((label, index) => <div key={label} className={`flex items-center gap-2 text-xs sm:text-sm ${step === index ? "font-semibold text-civic-forest" : step > index ? "text-civic-forest" : "text-muted-foreground"}`}><span className={`grid size-6 place-items-center border text-[10px] ${step >= index ? "border-civic-forest bg-civic-forest text-primary-foreground" : "border-border"}`}>{step > index ? <Check className="size-3.5" /> : `0${index + 1}`}</span>{label}</div>)}
         </div>
 
+        {saveError && <p role="alert" className="mb-6 border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive">{saveError}</p>}
         {step === 0 && <div className="space-y-6">
           <div className="grid gap-5 sm:grid-cols-2">
             <div className="space-y-2 sm:col-span-2">
