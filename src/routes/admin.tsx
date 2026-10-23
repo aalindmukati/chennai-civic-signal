@@ -10,10 +10,10 @@ import { useCivicIssues } from "@/lib/civic-store";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({ meta: [
-    { title: "Civic operations demo | CivicGreen" },
-    { name: "description", content: "A simulated workspace for reviewing CivicGreen sample reports." },
+    { title: "Civic operations demo | Surround 360" },
+    { name: "description", content: "A simulated workspace for reviewing Surround 360 sample reports." },
     { name: "robots", content: "noindex" },
-    { property: "og:title", content: "Civic operations demo | CivicGreen" },
+    { property: "og:title", content: "Civic operations demo | Surround 360" },
     { property: "og:description", content: "Demonstration workspace with simulated civic reports." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }),

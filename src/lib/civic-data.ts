@@ -116,7 +116,9 @@ export function normalizeIssue(value: unknown): Issue | undefined {
   const createdAt = typeof raw.createdAt === "string" ? raw.createdAt : new Date().toISOString();
   const status = raw.status as IssueStatus;
   const updatedAt = typeof raw.updatedAt === "string" ? raw.updatedAt : activities.at(-1)?.createdAt ?? createdAt;
-  const createdAt = typeof raw.createdAt === "string" ? raw.createdAt : new Date().toISOString();
+  return {
+    id: raw.id,
+    title: raw.title,
     description: typeof raw.description === "string" ? raw.description : "",
     category: raw.category as Category,
     severity: typeof raw.severity === "string" && severities.includes(raw.severity as Severity) ? raw.severity as Severity : "Low",
@@ -127,13 +129,13 @@ export function normalizeIssue(value: unknown): Issue | undefined {
     longitude: typeof raw.longitude === "number" ? raw.longitude : 80.2707,
     mapX: typeof raw.mapX === "number" ? raw.mapX : 50,
     mapY: typeof raw.mapY === "number" ? raw.mapY : 50,
-    imageUrl: typeof raw.imageUrl === "string" ? raw.imageUrl : undefined,
+    ...(typeof raw.imageUrl === "string" ? { imageUrl: raw.imageUrl } : {}),
     reporterId: typeof raw.reporterId === "string" ? raw.reporterId : "community",
     departmentSuggestion: typeof raw.departmentSuggestion === "string" ? raw.departmentSuggestion : "",
     confirmationCount: typeof raw.confirmationCount === "number" ? raw.confirmationCount : 0,
     createdAt,
     updatedAt,
-    resolvedAt: status === "Resolved" ? (typeof raw.resolvedAt === "string" ? raw.resolvedAt : updatedAt) : undefined,
+    ...(status === "Resolved" ? { resolvedAt: typeof raw.resolvedAt === "string" ? raw.resolvedAt : updatedAt } : {}),
     activities,
   };
 }
@@ -203,7 +205,7 @@ export function applyStatusChange(issues: Issue[], id: string, next: IssueStatus
       id: `${id}-${now}`, type: "status", previousStatus: issue.status, newStatus: next,
       description: `Demo status changed to ${next}`, createdAt: now,
     };
-    return { ...issue, status: next, updatedAt: now, resolvedAt: next === "Resolved" ? now : undefined, activities: [...issue.activities, activity] };
+    return { ...issue, status: next, updatedAt: now, ...(next === "Resolved" ? { resolvedAt: now } : {}), activities: [...issue.activities, activity] };
   });
 }
 

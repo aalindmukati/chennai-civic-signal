@@ -9,10 +9,10 @@ import { useCivicIssues } from "@/lib/civic-store";
 
 export const Route = createFileRoute("/issues/$id")({
   head: () => ({ meta: [
-    { title: "Civic issue details | CivicGreen" },
-    { name: "description", content: "Review the report details, simulated activity, and community feedback for a CivicGreen issue." },
-    { property: "og:title", content: "Civic issue details | CivicGreen" },
-    { property: "og:description", content: "See report status and activity in the CivicGreen simulated demo." },
+    { title: "Civic issue details | Surround 360" },
+    { name: "description", content: "Review the report details, simulated activity, and community feedback for a Surround 360 issue." },
+    { property: "og:title", content: "Civic issue details | Surround 360" },
+    { property: "og:description", content: "See report status and activity in the Surround 360 simulated demo." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }),
   component: IssuePage,
@@ -48,7 +48,7 @@ function IssuePage() {
     setFlagText(""); setFlagOpen(false);
   };
 
-  if (!issue) return <SiteFrame compact><div className="page-gutter py-20"><PageHeading title={ready ? "Report not found" : "Loading this report…"} description={ready ? "That reference ID is not in the reports saved in this browser." : undefined} />{ready && <Button asChild className="mt-6"><Link to="/explore">Browse sample reports</Link></Button>}</div></SiteFrame>;
+  if (!issue) return <SiteFrame compact><div className="page-gutter py-20"><PageHeading title={ready ? "Report not found" : "Loading this report…"} {...(ready ? { description: "That reference ID is not in the reports saved in this browser." } : {})} />{ready && <Button asChild className="mt-6"><Link to="/explore">Browse sample reports</Link></Button>}</div></SiteFrame>;
 
   const stages = ["Reported", "Under Review", "Assigned", "In Progress", "Resolved"];
   const recordedStatuses = issue.activities.filter((item) => item.type === "status" && item.newStatus).map((item) => item.newStatus);

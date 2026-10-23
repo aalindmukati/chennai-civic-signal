@@ -10,9 +10,9 @@ import { useCivicIssues } from "@/lib/civic-store";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "CivicGreen — Report civic issues. Improve your community." },
+      { title: "Surround 360 — Report civic issues. Improve your community." },
       { name: "description", content: "Report public infrastructure and environmental issues, explore community reports, and follow progress toward cleaner, safer neighborhoods." },
-      { property: "og:title", content: "CivicGreen — Report civic issues. Improve your community." },
+      { property: "og:title", content: "Surround 360 — Report civic issues. Improve your community." },
       { property: "og:description", content: "See it. Report it. Track it. A clearer way to care for the places we share." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -81,7 +81,7 @@ function HomePage() {
       <div className="page-gutter grid gap-10 py-16 sm:py-20">
         <div className="flex flex-wrap items-end justify-between gap-5"><PageHeading as="h2" eyebrow="A clearer path" title="From noticing to following up." description="No need to know which department handles it. Start with what you see." /><ArrowDownRight className="hidden size-10 text-civic-moss md:block" /></div>
         <div className="grid gap-0 md:grid-cols-3">
-          {[["01", "Notice it", "Spot a problem in your neighborhood and capture a photograph."], ["02", "Report it", "Add the location and a few details. CivicGreen helps organize the report."], ["03", "Follow it", "Track status updates and contribute community confirmations."]].map(([number, title, body]) => <article key={number} className="border-t border-civic-moss/40 py-6 md:border-r md:px-7 md:first:pl-0 md:last:border-r-0 md:last:pr-0"><span className="font-display text-sm font-semibold text-civic-forest">{number}</span><h3 className="mt-5 font-display text-xl font-semibold">{title}</h3><p className="mt-3 max-w-sm text-sm leading-6 text-muted-foreground">{body}</p></article>)}
+          {[["01", "Notice it", "Spot a problem in your neighborhood and capture a photograph."], ["02", "Report it", "Add the location and a few details. Surround 360 helps organize the report."], ["03", "Follow it", "Track status updates and contribute community confirmations."]].map(([number, title, body]) => <article key={number} className="border-t border-civic-moss/40 py-6 md:border-r md:px-7 md:first:pl-0 md:last:border-r-0 md:last:pr-0"><span className="font-display text-sm font-semibold text-civic-forest">{number}</span><h3 className="mt-5 font-display text-xl font-semibold">{title}</h3><p className="mt-3 max-w-sm text-sm leading-6 text-muted-foreground">{body}</p></article>)}
         </div>
       </div>
     </section>
